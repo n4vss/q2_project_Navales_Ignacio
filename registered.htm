@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Post Item | SwapCycle</title>
+  <link rel="icon" type="image/x-icon" href="assets/icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header sticky-header">
+    <div class="container header-inner">
+      <a href="index.html">
+        <h1 class="logo"><img src="assets/logo.png" alt="SwapCycle" /></h1>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="signIn.html">Post Item</a>
+        <a href="signUp.html">Create an Account</a>
+      </nav>
+      <!-- Hamburger Icon for mobile -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="floating-leaves" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <h2 class="hero-title">Post an Item</h2>
+        <p class="hero-sub">Share an item you're ready to swap and connect with the community.</p>
+      </div>
+    </section>
+
+    <!-- Post Item Form + Preview -->
+    <section class="featured container" style="padding-top: 2rem;">
+      <div class="featured-header">
+        <h3 class="section-title">Post an Item</h3>
+        <p class="muted">Fill in the details below to create a listing that will appear in the marketplace.</p>
+      </div>
+
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start;">
+        <form id="post-form" class="panel" style="flex:1;min-width:320px;max-width:540px;padding:1rem;">
+          <div class="form-row">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" placeholder="e.g. Dell Inspiron 15" required />
+          </div>
+
+          <div class="form-row">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option>Laptop</option>
+              <option>Phone</option>
+              <option>Printer</option>
+              <option>Accessory</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="condition">Condition</label>
+            <select id="condition" name="condition">
+              <option>Working</option>
+              <option>Minor Issues</option>
+              <option>For Parts</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="location">Location</label>
+            <input id="location" name="location" type="text" placeholder="City or neighborhood" />
+          </div>
+
+          <div class="form-row">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" placeholder="Short description..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <label for="image">Image</label>
+            <input id="image" name="image" type="file" accept="image/*" />
+            <div id="image-preview" style="margin-top:.5rem;max-width:220px;">
+              <!-- preview injected here -->
+            </div>
+          </div>
+
+          <div style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem;">
+            <button type="submit" class="btn btn-primary">Create Listing</button>
+            <button type="button" id="reset-btn" class="btn btn-sm">Reset</button>
+          </div>
+        </form>
+
+        <div style="flex:1;min-width:320px;">
+          <h4 class="section-title" style="font-size:1rem;margin-bottom:.5rem;">Preview</h4>
+          <div id="preview-card" class="card" style="padding:1rem;max-width:420px;">
+            <img id="preview-img" src="assets/rgc.webp" alt="preview" style="width:100%;height:auto;border-radius:6px;object-fit:cover;max-height:220px;"/>
+            <div class="card-body" style="padding-top:.6rem;">
+              <h4 id="preview-title">Title will appear here</h4>
+              <p id="preview-desc" class="muted">Description will appear here</p>
+              <p id="preview-meta" class="muted" style="font-size:.9rem;margin-top:.4rem;color:var(--muted);">Category • Condition • Location</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid where submitted cards will appear -->
+      <h3 class="section-title" style="margin-top:2rem;">Your Listings</h3>
+      <p class="muted">Listings you post appear below. (Client-side only demo)</p>
+      <div id="cards-grid" class="cards-grid" style="margin-top:1rem;"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="site-footer">
+    <div class="footer-note">
+      ©SwapCycle: E-waste barter 2025. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Responsive menu toggle (same logic as other pages)
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (menuToggle) menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+      menuToggle.classList.toggle('open');
+    });
+
+    // Sticky header shadow on scroll
+    const header = document.querySelector('.sticky-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) header.classList.add('scrolled'); else header.classList.remove('scrolled');
+    });
+
+    // Form behavior
+    const postForm = document.getElementById('post-form');
+    const titleInput = document.getElementById('title');
+    const descInput = document.getElementById('description');
+    const categoryInput = document.getElementById('category');
+    const conditionInput = document.getElementById('condition');
+    const locationInput = document.getElementById('location');
+    const imageInput = document.getElementById('image');
+    const imagePreview = document.getElementById('image-preview');
+    const previewImg = document.getElementById('preview-img');
+    const previewTitle = document.getElementById('preview-title');
+    const previewDesc = document.getElementById('preview-desc');
+    const previewMeta = document.getElementById('preview-meta');
+    const cardsGrid = document.getElementById('cards-grid');
+    const resetBtn = document.getElementById('reset-btn');
+
+    function updatePreview() {
+      previewTitle.textContent = titleInput.value || 'Title will appear here';
+      previewDesc.textContent = descInput.value || 'Description will appear here';
+      previewMeta.textContent = `${categoryInput.value} • ${conditionInput.value} • ${locationInput.value || 'Location'}`;
+    }
+
+    titleInput.addEventListener('input', updatePreview);
+    descInput.addEventListener('input', updatePreview);
+    categoryInput.addEventListener('change', updatePreview);
+    conditionInput.addEventListener('change', updatePreview);
+    locationInput.addEventListener('input', updatePreview);
+
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      imagePreview.innerHTML = '';
+      if (!file) {
+        previewImg.src = 'assets/rgc.webp';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.createElement('img');
+        img.src = ev.target.result;
+        img.style.maxWidth = '220px';
+        img.style.borderRadius = '6px';
+        imagePreview.appendChild(img);
+        previewImg.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    postForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Basic validation
+      if (!titleInput.value.trim()) { alert('Please enter a title.'); titleInput.focus(); return; }
+
+      // Build card
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.style.padding = '0.6rem';
+      const img = document.createElement('img');
+      img.style.width = '100%';
+      img.style.height = '180px';
+      img.style.objectFit = 'cover';
+      img.style.borderRadius = '6px';
+
+      // Use preview image if present otherwise fallback
+      const previewInPreview = previewImg.src || '';
+      img.src = previewInPreview.includes('rgc.webp') ? 'assets/rgc.webp' : previewImg.src;
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+      body.style.paddingTop = '.6rem';
+
+      const h4 = document.createElement('h4');
+      h4.textContent = titleInput.value;
+
+      const p = document.createElement('p');
+      p.className = 'muted';
+      p.textContent = descInput.value || '';
+
+      const meta = document.createElement('p');
+      meta.className = 'muted';
+      meta.style.fontSize = '.9rem';
+      meta.style.marginTop = '.4rem';
+      meta.textContent = `${categoryInput.value} • ${conditionInput.value} • ${locationInput.value || ''}`;
+
+      body.appendChild(h4);
+      body.appendChild(p);
+      body.appendChild(meta);
+
+      card.appendChild(img);
+      card.appendChild(body);
+
+      cardsGrid.prepend(card);
+
+      // Clear form (but keep preview image cleared)
+      postForm.reset();
+      imagePreview.innerHTML = '';
+      previewImg.src = 'assets/rgc.webp';
+      previewTitle.textContent = 'Title will appear here';
+      previewDesc.textContent = 'Description will appear here';
+      previewMeta.textContent = 'Category • Condition • Location';
+
+      alert('Listing created (client-side only).');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      postForm.reset();
+      imagePreview.innerHTML = '';
+      previewImg.src = 'assets/rgc.webp';
+      previewTitle.textContent = 'Title will appear here';
+      previewDesc.textContent = 'Description will appear here';
+      previewMeta.textContent = 'Category • Condition • Location';
+    });
+  </script>
+</body>
+</html>
